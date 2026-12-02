@@ -92,11 +92,19 @@ jobs:
         shell: bash
         run: python scripts/native-release.py --sdk build-sdk --qt "$QT_ROOT_DIR" --build build-native --output dist
       - name: Archive release bundle
-        if: inputs.version != ''
+        if: inputs.version != '' || matrix.asset == 'linux-x64'
         env:
-          CAST_RELEASE_VERSION: ${{ inputs.version }}
+          CAST_RELEASE_VERSION: ${{ inputs.version || '0.0.0' }}
           CAST_RELEASE_PLATFORM: ${{ matrix.asset }}
         run: python scripts/archive-native.py
+      - name: Verify Linux archive architecture
+        if: matrix.asset == 'linux-x64'
+        uses: YoungLionOrganization/github-release-template/.github/actions/linux-package-validation@affafbd67ef0e45848e1ae334f63bc547d486f1f
+        with:
+          package: release-assets/YoungLionCast-v${{ inputs.version || '0.0.0' }}-linux-x64.tar.gz
+          format: tar-gz
+          architecture: x86_64
+          archive-executable: YoungLionCast/bin/younglion-cast
       - uses: actions/upload-artifact@v4
         if: inputs.version != ''
         with:
