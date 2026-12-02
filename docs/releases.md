@@ -10,8 +10,8 @@ matrix for the platforms declared in the manifest. The publisher only runs if th
 checks the platform archives, assembles `SHA256SUMS.txt` and attaches the matching source archive. A
 version that already has a GitHub Release is skipped. Packages from preview versions are published
 as prereleases. The `v0.3.0` preview ships Linux x64. Stable releases require all four targets.
-Regular CI builds exercise the full matrix without creating a release. The Linux job also
-archives the staged bundle and verifies the embedded x86-64 executable before upload.
+Regular CI builds exercise the full matrix without creating a release. The Linux job also archives
+the staged bundle and verifies the embedded x86-64 executable before upload.
 
 The binaries are unsigned development bundles. Download the package for your OS and check it with
 `sha256sum --check` and the matching `.sha256` file. The Linux bundle needs the system Qt platform
